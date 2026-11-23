@@ -1,15 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Iqra Khan | Data Analyst Portfolio</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -17,291 +14,240 @@
             scroll-behavior: smooth;
         }
 
-        :root {
-            --background: #0b1424;
-            --card: #142239;
-            --accent: #38d9c2;
-            --text: #f1f5f9;
-            --muted: #a5b4c8;
-            --border: #26354a;
-        }
-
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 1.7;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #071b2b;
+            color: #e5f3f2;
+            line-height: 1.6;
         }
-
-        /* NAVIGATION */
 
         header {
+            background: #0b2638;
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
             position: sticky;
             top: 0;
-            background: #0b1424;
             z-index: 100;
-            border-bottom: 1px solid var(--border);
+            box-shadow: 0 3px 15px rgba(0,0,0,0.25);
         }
 
         .logo {
-            font-size: 27px;
+            font-size: 24px;
             font-weight: bold;
-            color: var(--accent);
-        }
-
-        nav {
-            display: flex;
-            gap: 25px;
+            color: #35d0c0;
         }
 
         nav a {
-            color: var(--text);
             text-decoration: none;
-            font-size: 14px;
+            color: #e5f3f2;
+            margin-left: 25px;
+            font-weight: 600;
             transition: 0.3s;
         }
 
         nav a:hover {
-            color: var(--accent);
+            color: #43e09b;
         }
-
-        /* COMMON SECTION */
 
         section {
-            padding: 90px 10%;
+            padding: 75px 10%;
         }
-
-        .section-title {
-            font-size: 34px;
-            margin-bottom: 35px;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        /* HERO SECTION */
 
         .hero {
             min-height: 85vh;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: flex-start;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #071b2b, #10394a);
         }
 
-        .intro {
-            color: var(--accent);
-            font-size: 16px;
-            letter-spacing: 3px;
-        }
-
-        .hero h1 {
-            font-size: clamp(40px, 6vw, 68px);
-            line-height: 1.2;
-            margin: 18px 0;
-        }
-
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero h2 {
-            font-size: 26px;
-            color: #dbeafe;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            color: var(--muted);
+        .hero-content {
             max-width: 650px;
-            font-size: 17px;
-            margin-bottom: 30px;
         }
 
-        /* BUTTONS */
+        .hero-content h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 26px;
+            color: #35d0c0;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: #c1d5d8;
+            margin-bottom: 28px;
+        }
+
+        .profile-photo {
+            width: 290px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 5px solid #35d0c0;
+            box-shadow: 0 10px 30px rgba(53,208,192,0.2);
+        }
 
         .btn {
             display: inline-block;
+            background: #35d0c0;
+            color: #071b2b;
             padding: 12px 25px;
-            background: var(--accent);
-            color: #0b1424;
-            border-radius: 7px;
+            border-radius: 6px;
             text-decoration: none;
-            font-weight: bold;
-            margin-right: 12px;
+            font-weight: 700;
             transition: 0.3s;
         }
 
         .btn:hover {
-            background: white;
+            background: #43e09b;
             transform: translateY(-3px);
         }
 
-        .outline {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #35d0c0;
+            margin-bottom: 35px;
         }
 
-        /* ABOUT SECTION */
+        #about {
+            background: #0b2638;
+        }
 
-        .about p {
-            color: var(--muted);
+        .about-content {
             max-width: 850px;
-            font-size: 16px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+            color: #c1d5d8;
         }
 
-        /* SKILLS SECTION */
+        #skills {
+            background: #071b2b;
+        }
 
-        .skills-grid {
+        .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 22px;
         }
 
-        .skill-card {
-            background: var(--card);
-            padding: 25px;
+        .card {
+            background: #103247;
+            padding: 28px 22px;
             border-radius: 12px;
-            border: 1px solid var(--border);
+            border: 1px solid #1c5260;
             transition: 0.3s;
         }
 
-        .skill-card:hover {
+        .card:hover {
             transform: translateY(-6px);
-            border-color: var(--accent);
+            border-color: #35d0c0;
+            box-shadow: 0 10px 25px rgba(53,208,192,0.12);
         }
 
-        .skill-card h3 {
-            color: var(--accent);
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
-
-        .skill-level {
-            display: inline-block;
-            color: var(--accent);
-            background: #203c4c;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin: 10px 0;
-        }
-
-        .skill-card p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* PROJECT SECTION */
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 22px;
-        }
-
-        .project-card {
-            background: var(--card);
-            padding: 28px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-        }
-
-        .project-card h3 {
-            color: var(--accent);
+        .card h3 {
+            color: #43e09b;
             margin-bottom: 12px;
+            font-size: 21px;
         }
 
-        .project-card p {
-            color: var(--muted);
-            font-size: 14px;
-            margin-bottom: 18px;
+        .card p {
+            color: #c1d5d8;
         }
 
-        .project-link {
-            color: var(--accent);
+        #projects {
+            background: #0b2638;
+        }
+
+        #contact {
+            background: #071b2b;
+        }
+
+        .contact-content {
+            text-align: center;
+            color: #c1d5d8;
+            font-size: 17px;
+        }
+
+        .contact-links {
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            margin: 10px;
+            color: #35d0c0;
+            font-weight: 600;
             text-decoration: none;
-            font-size: 14px;
+            transition: 0.3s;
         }
 
-        /* CONTACT SECTION */
-
-        .contact p {
-            color: var(--muted);
-            margin-bottom: 15px;
-        }
-
-        .contact a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .contact a:hover {
+        .contact-links a:hover {
+            color: #43e09b;
             text-decoration: underline;
         }
 
-        /* FOOTER */
-
         footer {
+            background: #051521;
+            color: #b8d1d2;
             text-align: center;
-            padding: 25px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
+            padding: 20px;
             font-size: 14px;
+            border-top: 1px solid #16404d;
         }
 
-        /* MOBILE RESPONSIVENESS */
-
-        @media (max-width: 700px) {
-
+        @media (max-width: 768px) {
             header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 12px;
             }
 
             nav {
+                display: flex;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 15px;
+                gap: 12px;
             }
 
-            section {
-                padding: 65px 7%;
+            nav a {
+                margin: 0 5px;
             }
 
             .hero {
-                min-height: 70vh;
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 55px;
             }
 
-            .hero h1 {
-                font-size: 42px;
+            .hero-content h1 {
+                font-size: 36px;
             }
 
+            .profile-photo {
+                width: 230px;
+                height: 280px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-
     <header>
-
-        <div class="logo">Iqra.</div>
+        <div class="logo">Iqra Khan</div>
 
         <nav>
             <a href="#home">Home</a>
@@ -310,268 +256,148 @@
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
-
     </header>
 
-
-    <!-- HOME SECTION -->
-
     <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Hi, I'm Iqra Khan</h1>
+            <h2>Aspiring Data Analyst</h2>
 
-        <div class="intro">HELLO, WELCOME TO MY PORTFOLIO</div>
+            <p>
+                Welcome to my portfolio! I am passionate about data analytics
+                and transforming data into meaningful insights. I enjoy
+                exploring data, solving problems and continuously learning
+                new technologies.
+            </p>
 
-        <h1>
-            Hi, I'm <span>Iqra Khan</span>
-        </h1>
-
-        <h2>Aspiring Data Analyst</h2>
-
-        <p>
-            I enjoy working with data, discovering meaningful
-            insights and turning information into useful decisions.
-
-            I am developing my analytical skills using SQL,
-            Python and Microsoft Excel through practical learning
-            and projects.
-        </p>
-
-        <div>
-
-            <a href="#projects" class="btn">
-                Explore My Projects
-            </a>
-
-            <a href="#contact" class="btn outline">
-                Contact Me
-            </a>
-
+            <a href="#projects" class="btn">Explore My Work</a>
         </div>
 
+        <div>
+            <img src="images/profile-photo.jpg"
+                 alt="Iqra Khan"
+                 class="profile-photo">
+        </div>
     </section>
 
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
 
-    <!-- ABOUT SECTION -->
+        <div class="about-content">
+            <p>
+                I am an aspiring Data Analyst with a strong interest in
+                working with data and discovering meaningful insights.
+                I have developed my SQL skills, including Joins, CTEs,
+                Subqueries, Window Functions and Aggregate Functions.
 
-    <section class="about" id="about">
-
-        <h2 class="section-title">
-            About <span>Me</span>
-        </h2>
-
-        <p>
-            I am an aspiring Data Analyst passionate about
-            exploring data, solving problems and discovering
-            meaningful patterns.
-
-            I have developed a strong foundation in SQL,
-            including joins, subqueries, CTEs and advanced
-            querying techniques.
-
-            I am also learning Python and Microsoft Excel
-            to expand my analytical capabilities.
-
-            My goal is to transform raw data into meaningful
-            insights and build a successful career in
-            data analytics.
-        </p>
-
+                I am also learning Python and Microsoft Excel to strengthen
+                my analytical and problem-solving abilities. My goal is to
+                build a career in Data Analytics and use data to support
+                better business decisions.
+            </p>
+        </div>
     </section>
-
-
-    <!-- SKILLS SECTION -->
 
     <section id="skills">
+        <h2 class="section-title">My Skills</h2>
 
-        <h2 class="section-title">
-            My <span>Skills</span>
-        </h2>
+        <div class="cards">
 
-        <div class="skills-grid">
-
-            <div class="skill-card">
-
-                <h3>SQL</h3>
-
-                <span class="skill-level">
-                    Advanced
-                </span>
-
+            <div class="card">
+                <h3>SQL – Advanced</h3>
                 <p>
                     Joins, CTEs, Subqueries, Window Functions,
                     Aggregate Functions and Data Analysis.
                 </p>
-
             </div>
 
-
-            <div class="skill-card">
-
-                <h3>Python</h3>
-
-                <span class="skill-level">
-                    Basic
-                </span>
-
+            <div class="card">
+                <h3>Python – Basic</h3>
                 <p>
                     Python fundamentals, variables, data types,
                     loops, functions and basic data manipulation.
                 </p>
-
             </div>
 
-
-            <div class="skill-card">
-
-                <h3>Microsoft Excel</h3>
-
-                <span class="skill-level">
-                    Basic
-                </span>
-
+            <div class="card">
+                <h3>Microsoft Excel – Basic</h3>
                 <p>
                     Spreadsheet fundamentals, formulas,
-                    data organization and basic analysis.
+                    data organization and basic data analysis.
                 </p>
-
             </div>
 
-
-            <div class="skill-card">
-
+            <div class="card">
                 <h3>Data Analytics</h3>
-
-                <span class="skill-level">
-                    Learning
-                </span>
-
                 <p>
-                    Developing analytical thinking,
-                    data exploration and data visualization skills.
+                    Analytical thinking, data exploration,
+                    problem-solving and data visualization.
                 </p>
-
             </div>
 
         </div>
-
     </section>
-
-
-    <!-- PROJECT SECTION -->
 
     <section id="projects">
+        <h2 class="section-title">My Projects</h2>
 
-        <h2 class="section-title">
-            My <span>Projects</span>
-        </h2>
+        <div class="cards">
 
-        <div class="project-grid">
-
-            <div class="project-card">
-
+            <div class="card">
                 <h3>SQL Projects</h3>
-
                 <p>
-                    Practical SQL projects involving data
-                    exploration, querying and analysis.
+                    Practicing SQL queries, data analysis,
+                    joins and advanced SQL concepts.
                 </p>
-
-                <a href="#" class="project-link">
-                    Projects Coming Soon →
-                </a>
-
+                <p><strong>Projects Coming Soon</strong></p>
             </div>
 
-
-            <div class="project-card">
-
+            <div class="card">
                 <h3>Python Projects</h3>
-
                 <p>
-                    Python-based data analysis and
-                    data manipulation projects.
+                    Exploring Python for data analysis
+                    and problem-solving.
                 </p>
-
-                <a href="#" class="project-link">
-                    Projects Coming Soon →
-                </a>
-
+                <p><strong>Projects Coming Soon</strong></p>
             </div>
 
-
-            <div class="project-card">
-
+            <div class="card">
                 <h3>Excel Projects</h3>
-
                 <p>
-                    Data cleaning, spreadsheet analysis
-                    and reporting projects.
+                    Working with spreadsheets, formulas
+                    and data organization.
                 </p>
-
-                <a href="#" class="project-link">
-                    Projects Coming Soon →
-                </a>
-
+                <p><strong>Projects Coming Soon</strong></p>
             </div>
 
         </div>
-
     </section>
 
+    <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
 
-    <!-- CONTACT SECTION -->
+        <div class="contact-content">
+            <p>
+                I am open to learning opportunities, collaborations
+                and entry-level Data Analyst opportunities.
+            </p>
 
-    <section class="contact" id="contact">
+            <div class="contact-links">
+                <a href="https://github.com/iqrakhan1105"
+                   target="_blank">GitHub</a>
 
-        <h2 class="section-title">
-            Contact <span>Me</span>
-        </h2>
+                <a href="https://www.linkedin.com/in/iqra-khan-a60b14397/"
+                   target="_blank">LinkedIn</a>
 
-        <p>
-            Interested in connecting?
-            Feel free to reach out.
-        </p>
-
-        <p>
-            GitHub:
-
-            <a href="https://github.com/iqrakhan1105"
-               target="_blank"
-               rel="noopener noreferrer">
-                Visit My GitHub
-            </a>
-        </p>
-
-        <p>
-            LinkedIn:
-
-            <a href="https://www.linkedin.com/in/iqra-khan-a60b14397/"
-               target="_blank"
-               rel="noopener noreferrer">
-                Visit My LinkedIn Profile
-            </a>
-        </p>
-
-        <p>
-            Email:
-
-            <a href="iqrakhan9020@gmail.com">
-                Visit My Email
-            </a>
-        </p>
-
+                <a href="mailto:iqrakhan9020@gmail.com">Email Me</a>
+            </div>
+        </div>
     </section>
-
-
-    <!-- FOOTER -->
 
     <footer>
-
-        <p>
-            © 2026 Iqra Khan | Data Analyst Portfolio
-        </p>
-
+        <p>© 2026 Iqra Khan | Data Analyst Portfolio</p>
     </footer>
 
 </body>
-
 </html>
+=
