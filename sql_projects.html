@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Projects | Iqra Khan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #071b2b;
+            color: #e5f3f2;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0b2638;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.25);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #35d0c0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e5f3f2;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #43e09b;
+        }
+
+        section {
+            padding: 75px 10%;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #071b2b, #10394a);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 26px;
+            color: #35d0c0;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: #c1d5d8;
+            margin-bottom: 28px;
+        }
+
+        .profile-photo {
+            width: 290px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 5px solid #35d0c0;
+            box-shadow: 0 10px 30px rgba(53,208,192,0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #35d0c0;
+            color: #071b2b;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #43e09b;
+            transform: translateY(-3px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #35d0c0;
+            margin-bottom: 35px;
+        }
+
+        #about {
+            background: #0b2638;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            font-size: 17px;
+            color: #c1d5d8;
+        }
+
+        #skills {
+            background: #071b2b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #103247;
+            padding: 28px 22px;
+            border-radius: 12px;
+            border: 1px solid #1c5260;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #35d0c0;
+            box-shadow: 0 10px 25px rgba(53,208,192,0.12);
+        }
+
+        .card h3 {
+            color: #43e09b;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #c1d5d8;
+        }
+
+        #projects {
+            background: #0b2638;
+        }
+
+
+        .skill-card {
+            text-align: center;
+            min-height: 215px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .skill-logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+        .skill-card h3 { margin-bottom: 8px; }
+        .skill-card p { font-size: 14px; }
+        .category-card {
+            text-align: center;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .category-image {
+            width: 100%;
+            height: 175px;
+            object-fit: contain;
+            padding: 25px;
+            background: #0b2638;
+            border-bottom: 2px solid #35d0c0;
+        }
+        .category-details { padding: 22px; flex: 1; }
+        .category-details p { margin-bottom: 16px; }
+        .category-details .btn { margin-top: 8px; }
+        .project-card { padding: 0; overflow: hidden; }
+        .project-image {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-bottom: 2px solid #35d0c0;
+            background: #071b2b;
+        }
+        .project-details { padding: 22px; }
+        .project-tag {
+            display: inline-block;
+            background: rgba(53,208,192,0.15);
+            color: #43e09b;
+            border: 1px solid #267c78;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .project-links .btn { padding: 9px 13px; font-size: 13px; }
+        .coming-soon { color: #43e09b; font-weight: 700; margin-top: 14px; }
+        .page-intro {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 38px;
+            color: #c1d5d8;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #35d0c0;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .back-link:hover { color: #43e09b; }
+        @media (max-width: 768px) {
+            .category-image { height: 145px; }
+            .project-image { height: 170px; }
+        }
+
+        #contact {
+            background: #071b2b;
+        }
+
+        .contact-content {
+            text-align: center;
+            color: #c1d5d8;
+            font-size: 17px;
+        }
+
+        .contact-links {
+            margin-top: 25px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            margin: 10px;
+            color: #35d0c0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: #43e09b;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #051521;
+            color: #b8d1d2;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 1px solid #16404d;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0 5px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 55px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .profile-photo {
+                width: 230px;
+                height: 280px;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+</style>
+</head>
+<body>
+    <header>
+        <div class="logo">Iqra Khan</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Project Categories</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="projects">
+        <a class="back-link" href="index.html#projects">← Back to Portfolio</a>
+        <h1 class="section-title">My SQL Projects</h1>
+        <p class="page-intro">
+            A collection of SQL projects where I use MySQL to explore datasets,
+            investigate trends and turn data into meaningful insights.
+        </p>
+
+        <div class="cards">
+            <div class="card project-card">
+                <img class="project-image"
+                     src="https://media.assettype.com/freepressjournal/2025-09-13/i33s88ae/Untitled-design-2025-09-13T190626.656.png"
+                     alt="Traffic congestion on a Mumbai road">
+                <div class="project-details">
+                    <span class="project-tag">SQL Project 01 · Completed</span>
+                    <h3>Mumbai Road Accident Analysis</h3>
+                    <p>Exploring Mumbai road accidents from 2010 to 2023, including accident trends, fatalities, blackspot junctions and high-risk corridors.</p>
+                    <p><strong>Tools:</strong> MySQL | SQL | MySQL Workbench</p>
+                    <div class="project-links">
+                        <a href="https://github.com/iqrakhan1105/Mumbai-Road-Accident-Analysis-SQL"
+                           target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+                        <a href="https://github.com/iqrakhan1105/Mumbai-Road-Accident-Analysis-SQL/blob/main/Mumbai_Accident_Analysis.pdf"
+                           target="_blank" rel="noopener noreferrer" class="btn">View PDF</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <img class="project-image"
+                     src="https://images.indianexpress.com/2026/02/mumbai-local_20260218085846.jpg?w=1200"
+                     alt="Mumbai suburban local train">
+                <div class="project-details">
+                    <span class="project-tag">SQL Project 02 · Upcoming</span>
+                    <h3>Mumbai Local Train Analysis</h3>
+                    <p>Exploring passenger demand, service patterns and operational performance across Mumbai's local train network.</p>
+                    <p><strong>Tools:</strong> MySQL | SQL</p>
+                    <p class="coming-soon">Project Coming Soon</p>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <img class="project-image"
+                     src="https://s3.ap-southeast-1.amazonaws.com/images.deccanchronicle.com/dc-Cover-12nbp23dggipb4adre087ao6n0-20220814005546.Medi.jpeg"
+                     alt="Street dogs in an Indian city">
+                <div class="project-details">
+                    <span class="project-tag">SQL Project 03 · Upcoming</span>
+                    <h3>Mumbai Dog Bite Analysis</h3>
+                    <p>Analyzing dog-bite incidents and exploring trends across locations and time periods in Mumbai.</p>
+                    <p><strong>Tools:</strong> MySQL | SQL</p>
+                    <p class="coming-soon">Project Coming Soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Iqra Khan | Data Analyst Portfolio</p>
+    </footer>
+</body>
+</html>
